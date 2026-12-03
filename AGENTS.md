@@ -119,18 +119,22 @@ What the markup does not already show.
   still viewer sees the same figure; the checks follow `#control`'s labels where
   they share one. The `<img>` is the plain hero image, so its `sizes` and
   priority are unaffected. The customer row is a white band under the white hero, so the
-  alternation from `#problem` down is untouched. `#problem` states the problem
-  before naming the product. `#platform` is the batteries: four cards, two-up,
-  one per product. `#control` is the gateway seen from the platform, a six-row
+  alternation from `#problem` down is untouched. The sections follow the
+  visitor's questions: `#problem` states the problem before naming the product,
+  `#control` answers it straight after, `#platform` shows what comes with it,
+  `#deploy` where it runs. `#platform` is the batteries: four cards, two-up,
+  one per product, each leading with what it does for the customer rather than
+  its technology. `#control` is the gateway seen from the platform, a six-row
   `.stack`: one endpoint, then budgets, data flow and the audit log, then the
   Swiss and the frontier models behind it. `#problem`'s middle fact (cost
   control) sets up its Budgets row; change the two together. `#control`'s names
   are independent of `gateway.html#features`, and it never says content is
   unstored without naming the gateway, since Keera Agents keeps some.
 - **`gateway.html`** - `#security` is what the endpoint decides for the
-  business, `#features` what the product is made of. The six feature names are
-  the gateway repo's own: check it before rewording one. German and English keep
-  them in English, French translates. The second paragraph of `#web-ui` is the
+  business, `#features` what the product is made of. The hero's second link
+  goes to pricing: the gateway is the one product with a price. The six feature
+  names are the gateway repo's own: check it before rewording one. German and
+  English keep them in English, French translates. The second paragraph of `#web-ui` is the
   page's only observability claim and stays; the caption says the figures come
   from a demo instance.
 - **`engine.html`** - `#models` opens on "any open model vLLM can serve". Its
@@ -152,9 +156,9 @@ What the markup does not already show.
   lines where model calls travel. The service names follow `#features` and
   stay the same in every language. Keep it that simple. It runs top to bottom, deliberately not a `.flow`, so it does
   not repeat the gateway's picture. `#features` is where work comes from and
-  the services it works in, `#workspaces` the engineers' machines
-  with a coding agent, `#security` why an agent is no loophole, its sandbox
-  among the reasons. The sandbox fact says where: the customer's
+  the services it works in, `#security` why an agent is no loophole, its
+  sandbox among the reasons, then `#workspaces` the engineers' machines with a
+  coding agent: the safety question comes right after what agents do. The sandbox fact says where: the customer's
   existing Kubernetes cluster, one sandboxed container or micro VM per agent.
 - **`sovereignty.html`** - The argument is the gateway's; the engine is one
   backend behind it. The last column of `.layer-table` is in the accent because

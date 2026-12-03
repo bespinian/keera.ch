@@ -190,10 +190,10 @@
             <h1>La plateforme d'IA souveraine suisse.</h1>
             <p class="lede">
               Conçue pour les entreprises et les organisations publiques
-              suisses. Agents, chat et inférence inclus, avec des modèles à
-              poids ouverts hébergés en Suisse et les modèles de pointe mondiaux
-              derrière une seule passerelle. Vous contrôlez les coûts et vos
-              flux de données.
+              suisses. Agents, chat et inférence sont inclus. Chaque modèle
+              passe par une seule passerelle&nbsp;: des modèles à poids ouverts
+              hébergés en Suisse et les modèles de pointe mondiaux. Vous décidez
+              du coût et de l'endroit où vont vos données.
             </p>
             <p class="btn-row">
               <a class="btn" href="https://gateway.keera.ch">Commencer gratuitement</a>
@@ -306,8 +306,8 @@
             <div>
               <h3>La souveraineté s'arrête à l'IA</h3>
               <p>
-                Nous planifions des sorties du cloud et restons pourtant
-                accrochés à OpenAI, Anthropic, Microsoft et Google.
+                Vous planifiez des sorties du cloud et restez pourtant accrochés
+                à OpenAI, Anthropic, Microsoft et Google pour l'IA.
               </p>
             </div>
           </div>
@@ -385,11 +385,84 @@
         </div>
       </section>
 
-      <section class="band" id="platform">
+      <section class="band" id="control">
+        <div class="wrap">
+          <div class="prose">
+            <p class="eyebrow">Le contrôle</p>
+            <h2>Le contrôle total des coûts et des données</h2>
+            <p>
+              Chaque requête, d'un agent, du chat ou de vos propres outils,
+              passe par Keera Gateway. Vos règles s'appliquent avant qu'elle
+              n'atteigne un modèle du <a href="models">catalogue de modèles</a>.
+            </p>
+          </div>
+          <figure>
+            <div class="stack">
+              <div class="stack-layer stack-layer--api">
+                <p class="stack-label">Point d'accès unique</p>
+                <p class="stack-text">
+                  Une seule URL de base pour les agents, le chat et vos propres
+                  outils, compatible OpenAI et Anthropic.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Budgets</p>
+                <p class="stack-text">
+                  Des coûts par équipe et par centre de coûts, des limites
+                  strictes, une alerte avant la facture.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Flux de données</p>
+                <p class="stack-text">
+                  Des règles par équipe, par clé API et par classe de données.
+                  Les secrets et les données personnelles restent dehors, les
+                  fournisseurs étrangers restent bloqués jusqu'à ce que vous les
+                  ouvriez.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Journal d'audit</p>
+                <p class="stack-text">
+                  Chaque requête consignée, aussi dans votre SIEM. La passerelle
+                  ne stocke jamais les prompts ni les réponses et ne s'en sert
+                  pas pour l'entraînement.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Modèles suisses</p>
+                <p class="stack-text">
+                  Des modèles à poids ouverts dans des centres de données
+                  suisses, chez trois fournisseurs suisses ou sur Keera Engine
+                  dans votre propre cluster.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Modèles de pointe</p>
+                <p class="stack-text">
+                  Anthropic, OpenAI et Google aux États-Unis, Mistral dans
+                  l'UE, DeepSeek en Chine, pour les tâches qui en ont besoin.
+                </p>
+              </div>
+            </div>
+            <figcaption class="note">
+              Une passerelle&nbsp;- et tout cela se passe avant qu'une requête
+              n'atteigne un modèle.
+            </figcaption>
+          </figure>
+          <p>
+            <a class="arrow" href="sovereignty"
+              >Comment c'est construit &#x2794;</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="band band--alt" id="platform">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">La plateforme</p>
-            <h2>Tout au même endroit</h2>
+            <h2>Quatre briques, une plateforme</h2>
             <p class="lede">
               Keera est livrée clé en main. Vos agents travaillent, vos équipes
               discutent et vos applications appellent des modèles, sur une
@@ -416,10 +489,9 @@
               </svg>
               <h3>Keera Gateway</h3>
               <p>
-                Le point d'accès unique devant chaque modèle, y compris ceux
-                que vous payez déjà. Son code source est lisible
-                <a href="https://github.com/bespinian/keera-gateway">sur GitHub</a> (Keera
-                Community Licence).
+                Le point d'accès unique devant chaque modèle, y compris ceux que
+                vous payez déjà. Commencez par lui seul et ajoutez le reste
+                quand vous en avez besoin.
               </p>
               <p>
                 <a class="arrow" href="gateway">Voir Keera Gateway &#x2794;</a>
@@ -494,88 +566,15 @@
               </svg>
               <h3>Keera Engine</h3>
               <p>
-                Exploite tout modèle ouvert que vLLM sait servir, avec
-                Kubernetes, vLLM et llm-d. Sur des GPU suisses ou dans votre
-                propre cluster.
+                Exploite des modèles ouverts pour vous, sur des GPU suisses ou
+                dans votre propre cluster. Tout modèle que vLLM sait servir, sur
+                une technologie ouverte&nbsp;: Kubernetes, vLLM et llm-d.
               </p>
               <p>
                 <a class="arrow" href="engine">Voir Keera Engine &#x2794;</a>
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="band band--alt" id="control">
-        <div class="wrap">
-          <div class="prose">
-            <p class="eyebrow">Le contrôle</p>
-            <h2>Le contrôle total des coûts et des données</h2>
-            <p>
-              Chaque requête, d'un agent, du chat ou de vos propres outils,
-              passe par Keera Gateway. Vos règles s'appliquent avant qu'elle
-              n'atteigne un modèle du <a href="models">catalogue de modèles</a>.
-            </p>
-          </div>
-          <figure>
-            <div class="stack">
-              <div class="stack-layer stack-layer--api">
-                <p class="stack-label">Point d'accès unique</p>
-                <p class="stack-text">
-                  Une seule URL de base pour les agents, le chat et vos propres
-                  outils, compatible OpenAI et Anthropic.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Budgets</p>
-                <p class="stack-text">
-                  Des coûts par équipe et par centre de coûts, des limites
-                  strictes, une alerte avant la facture.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Flux de données</p>
-                <p class="stack-text">
-                  Des règles par équipe, par clé API et par classe de données.
-                  Les secrets et les données personnelles restent dehors, les
-                  fournisseurs étrangers restent bloqués jusqu'à ce que vous les
-                  ouvriez.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Journal d'audit</p>
-                <p class="stack-text">
-                  Chaque requête consignée, aussi dans votre SIEM. La passerelle
-                  ne stocke jamais les prompts ni les réponses et ne s'en sert
-                  pas pour l'entraînement.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Modèles suisses</p>
-                <p class="stack-text">
-                  Des modèles à poids ouverts dans des centres de données
-                  suisses, chez trois fournisseurs suisses ou sur Keera Engine
-                  dans votre propre cluster.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Modèles de pointe</p>
-                <p class="stack-text">
-                  Anthropic, OpenAI et Google aux États-Unis, Mistral dans
-                  l'UE, DeepSeek en Chine, pour les tâches qui en ont besoin.
-                </p>
-              </div>
-            </div>
-            <figcaption class="note">
-              Une passerelle&nbsp;- et tout cela se passe avant qu'une requête
-              n'atteigne un modèle.
-            </figcaption>
-          </figure>
-          <p>
-            <a class="arrow" href="sovereignty"
-              >Comment c'est construit &#x2794;</a
-            >
-          </p>
         </div>
       </section>
 
@@ -667,7 +666,7 @@
           <div class="split split--portrait">
             <div class="prose">
               <p class="eyebrow">L'histoire</p>
-              <h2>Si Keera existe, c'est pour une raison</h2>
+              <h2>Pourquoi Keera a construit la porte</h2>
               <p>
                 Elle commence en spectatrice dans une salle serveurs, suit les
                 données jusqu'à une halle sans adresse et revient avec la porte

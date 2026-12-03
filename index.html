@@ -186,10 +186,11 @@
           <div>
             <h1>Die souveräne Schweizer KI-Plattform.</h1>
             <p class="lede">
-              Gebaut für Schweizer Unternehmen und die öffentliche Hand. Agenten,
-              Chat und Inferenz inklusive, dazu Open-Weight-Modelle aus der
-              Schweiz und die globalen Frontier-Modelle hinter einem Gateway. Du
-              bestimmst, was es kostet und wohin deine Daten fliessen.
+              Gebaut für Schweizer Unternehmen und die öffentliche Hand.
+              Agenten, Chat und Inferenz sind dabei. Jedes Modell steht hinter
+              einem Gateway: Open-Weight-Modelle aus der Schweiz und die
+              globalen Frontier-Modelle. Du bestimmst, was es kostet und wohin
+              deine Daten fliessen.
             </p>
             <p class="btn-row">
               <a class="btn" href="https://gateway.keera.ch">Kostenlos starten</a>
@@ -288,7 +289,7 @@
             <div>
               <h3>Niemand weiss, was läuft</h3>
               <p>
-                Nach einem halben Jahr sieht keiner mehr, welche Modelle welche
+                Nach einem halben Jahr weiss keiner mehr, welche Modelle welche
                 Daten sehen und wer das erlaubt hat.
               </p>
             </div>
@@ -302,7 +303,7 @@
             <div>
               <h3>Souveränität endet bei KI</h3>
               <p>
-                Wir planen Cloud-Exits und hängen bei KI trotzdem an OpenAI,
+                Du planst Cloud-Exits und hängst bei KI trotzdem an OpenAI,
                 Anthropic, Microsoft und Google.
               </p>
             </div>
@@ -380,11 +381,81 @@
         </div>
       </section>
 
-      <section class="band" id="platform">
+      <section class="band" id="control">
+        <div class="wrap">
+          <div class="prose">
+            <p class="eyebrow">Die Kontrolle</p>
+            <h2>Volle Kontrolle über Kosten und Daten</h2>
+            <p>
+              Jede Anfrage, von einem Agenten, aus dem Chat oder aus deinen
+              eigenen Tools, geht durch Keera Gateway. Deine Regeln greifen,
+              bevor sie ein Modell aus dem <a href="models">Modellkatalog</a>
+              erreicht.
+            </p>
+          </div>
+          <figure>
+            <div class="stack">
+              <div class="stack-layer stack-layer--api">
+                <p class="stack-label">Ein Endpunkt</p>
+                <p class="stack-text">
+                  Eine Base-URL für Agenten, Chat und deine eigenen Tools,
+                  kompatibel mit OpenAI und Anthropic.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Budgets</p>
+                <p class="stack-text">
+                  Kosten pro Team und Kostenstelle, harte Grenzen, Alarm vor der
+                  Rechnung.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Datenfluss</p>
+                <p class="stack-text">
+                  Regeln pro Team, API-Key und Datenklasse. Secrets und
+                  Personendaten bleiben draussen, Anbieter im Ausland gesperrt,
+                  bis du sie freigibst.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Audit-Log</p>
+                <p class="stack-text">
+                  Jede Anfrage im Audit-Log und im SIEM. Prompts und Antworten
+                  speichert das Gateway nie, und es trainiert nicht damit.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Schweizer Modelle</p>
+                <p class="stack-text">
+                  Open-Weight-Modelle in Schweizer Rechenzentren, von drei
+                  Schweizer Anbietern oder mit Keera Engine in deinem eigenen
+                  Cluster.
+                </p>
+              </div>
+              <div class="stack-layer">
+                <p class="stack-label">Frontier-Modelle</p>
+                <p class="stack-text">
+                  Anthropic, OpenAI und Google aus den USA, Mistral aus der EU,
+                  DeepSeek aus China, für die Aufgaben, die sie erfordern.
+                </p>
+              </div>
+            </div>
+            <figcaption class="note">
+              Ein Gateway - und das alles passiert, bevor eine Anfrage ein
+              Modell erreicht.
+            </figcaption>
+          </figure>
+          <p>
+            <a class="arrow" href="sovereignty">Wie das gebaut ist &#x2794;</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="band band--alt" id="platform">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">Die Plattform</p>
-            <h2>Alles an einem Ort</h2>
+            <h2>Vier Teile, eine Plattform</h2>
             <p class="lede">
               Bei Keera ist alles dabei. Deine Agenten arbeiten, deine Teams
               chatten, deine Anwendungen rufen Modelle auf, alles auf einer
@@ -411,10 +482,9 @@
               </svg>
               <h3>Keera Gateway</h3>
               <p>
-                Der eine Endpunkt vor jedem Modell, auch vor denen, die du
-                heute schon bezahlst. Den Quellcode kannst du
-                <a href="https://github.com/bespinian/keera-gateway">auf GitHub</a> lesen
-                (Keera Community Licence).
+                Der eine Endpunkt vor jedem Modell, auch vor denen, die du heute
+                schon bezahlst. Starte mit ihm allein und nimm den Rest dazu,
+                wenn du ihn brauchst.
               </p>
               <p>
                 <a class="arrow" href="gateway">Keera Gateway ansehen &#x2794;</a>
@@ -489,85 +559,15 @@
               </svg>
               <h3>Keera Engine</h3>
               <p>
-                Betreibt jedes offene Modell, das vLLM bereitstellen kann, auf
-                Kubernetes, vLLM und llm-d. Auf Schweizer GPUs oder in deinem
-                eigenen Cluster.
+                Betreibt offene Modelle für dich, auf Schweizer GPUs oder in
+                deinem eigenen Cluster. Jedes Modell, das vLLM bereitstellen
+                kann, auf offener Technik: Kubernetes, vLLM und llm-d.
               </p>
               <p>
                 <a class="arrow" href="engine">Keera Engine ansehen &#x2794;</a>
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="band band--alt" id="control">
-        <div class="wrap">
-          <div class="prose">
-            <p class="eyebrow">Die Kontrolle</p>
-            <h2>Volle Kontrolle über Kosten und Daten</h2>
-            <p>
-              Jede Anfrage, von einem Agenten, aus dem Chat oder aus deinen
-              eigenen Tools, geht durch Keera Gateway. Deine Regeln greifen,
-              bevor sie ein Modell aus dem <a href="models">Modellkatalog</a>
-              erreicht.
-            </p>
-          </div>
-          <figure>
-            <div class="stack">
-              <div class="stack-layer stack-layer--api">
-                <p class="stack-label">Ein Endpunkt</p>
-                <p class="stack-text">
-                  Eine Base-URL für Agenten, Chat und deine eigenen Tools,
-                  kompatibel mit OpenAI und Anthropic.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Budgets</p>
-                <p class="stack-text">
-                  Kosten pro Team und Kostenstelle, harte Grenzen, Alarm vor der
-                  Rechnung.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Datenfluss</p>
-                <p class="stack-text">
-                  Regeln pro Team, API-Key und Datenklasse. Secrets und
-                  Personendaten bleiben draussen, Anbieter im Ausland gesperrt,
-                  bis du sie freigibst.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Audit-Log</p>
-                <p class="stack-text">
-                  Jede Anfrage im Audit-Log und im SIEM. Prompts und Antworten
-                  speichert das Gateway nie, und es trainiert nicht damit.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Schweizer Modelle</p>
-                <p class="stack-text">
-                  Open-Weight-Modelle in Schweizer Rechenzentren, von drei
-                  Schweizer Anbietern oder mit Keera Engine in deinem eigenen
-                  Cluster.
-                </p>
-              </div>
-              <div class="stack-layer">
-                <p class="stack-label">Frontier-Modelle</p>
-                <p class="stack-text">
-                  Anthropic, OpenAI und Google aus den USA, Mistral aus der EU,
-                  DeepSeek aus China, für die Aufgaben, die sie erfordern.
-                </p>
-              </div>
-            </div>
-            <figcaption class="note">
-              Ein Gateway - und das alles passiert, bevor eine Anfrage ein
-              Modell erreicht.
-            </figcaption>
-          </figure>
-          <p>
-            <a class="arrow" href="sovereignty">Wie das gebaut ist &#x2794;</a>
-          </p>
         </div>
       </section>
 
@@ -657,7 +657,7 @@
           <div class="split split--portrait">
             <div class="prose">
               <p class="eyebrow">Die Geschichte</p>
-              <h2>Keera gibt es aus einem Grund</h2>
+              <h2>Warum Keera das Tor gebaut hat</h2>
               <p>
                 Sie fängt als Zuschauerin in einem Serverraum an, folgt den
                 Daten bis in eine Halle ohne Adresse und kommt mit dem Tor
