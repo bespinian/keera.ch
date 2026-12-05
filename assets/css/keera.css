@@ -587,12 +587,6 @@ thead th,
   line-height: 1.4;
 }
 .intro-side,
-.intro-checks {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.intro-side,
 .intro-wires {
   display: grid;
   grid-auto-rows: 1fr;
@@ -996,11 +990,15 @@ thead th,
   color: var(--muted);
 }
 
+/* Every list styled as something other than a list. */
 .plain-list,
 .partners,
 .customer-list,
 .flow-steps,
-.fleet-chips {
+.fleet-chips,
+.intro-side,
+.intro-checks,
+.footer-nav ul {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1302,8 +1300,7 @@ thead th,
 .fleet-tools:last-of-type {
   grid-area: services;
 }
-.fleet-tools::before,
-.fleet-tools::after {
+.fleet-tools::before {
   content: "";
   position: absolute;
   top: calc(50% - 1px);
@@ -1317,9 +1314,6 @@ thead th,
 }
 .fleet-tools:last-of-type::before {
   left: calc(-1 * var(--fleet-gap));
-}
-.fleet-tools::after {
-  content: none;
 }
 @media (max-width: 860px) {
   .fleet-agent {
@@ -1345,6 +1339,7 @@ thead th,
   }
   .fleet-tools:last-of-type::after {
     content: "";
+    position: absolute;
     top: calc(-1 * var(--fleet-gap));
     bottom: -1px;
     left: calc(-0.5 * var(--fleet-gap) - 1px);
@@ -1899,9 +1894,6 @@ textarea.input {
 .footer-nav ul {
   display: grid;
   gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 .site-footer a {
   color: var(--muted);

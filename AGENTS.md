@@ -119,7 +119,8 @@ What the markup does not already show.
   still viewer sees the same figure; the checks follow `#control`'s labels where
   they share one. The `<img>` is the plain hero image, so its `sizes` and
   priority are unaffected. The customer row is a white band under the white hero, so the
-  alternation from `#problem` down is untouched. The sections follow the
+  alternation from `#problem` down is untouched; for now it carries `hidden`,
+  with its markup and CSS kept so it can come back. The sections follow the
   visitor's questions: `#problem` states the problem before naming the product,
   `#control` answers it straight after, `#platform` shows what comes with it,
   `#deploy` where it runs. `#platform` is the batteries: four cards, two-up,

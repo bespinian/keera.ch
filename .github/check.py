@@ -36,6 +36,18 @@ def read(path):
         return f.read()
 
 
+def attrs(pairs):
+    return {k: (v if v is not None else "") for k, v in pairs}
+
+
+def refs(a):
+    """Every URL a tag's attributes point at."""
+    out = [a[k] for k in ("href", "src") if k in a]
+    for k in ("srcset", "imagesrcset"):
+        out += [c.split()[0] for c in a.get(k, "").split(",") if c.strip()]
+    return out
+
+
 def squash(s):
     return " ".join(s.split())
 
@@ -55,8 +67,8 @@ class Page(HTMLParser):
         self._depth, self._lang_at = 0, None
         self.feed(src)
 
-    def handle_starttag(self, tag, attrs):
-        a = {k: (v if v is not None else "") for k, v in attrs}
+    def handle_starttag(self, tag, pairs):
+        a = attrs(pairs)
         self.tags.append((tag, a))
         # HTML's void elements only. An SVG child written <path/> arrives at
         # handle_startendtag; one written <path></path> has an end tag that
@@ -68,8 +80,8 @@ class Page(HTMLParser):
         if self._lang_at is None and tag != "script":
             self.skeleton.append((tag, a.get("class", ""), a.get("id", "")))
 
-    def handle_startendtag(self, tag, attrs):
-        a = {k: (v if v is not None else "") for k, v in attrs}
+    def handle_startendtag(self, tag, pairs):
+        a = attrs(pairs)
         self.tags.append((tag, a))
         if self._lang_at is None:
             self.skeleton.append((tag, a.get("class", ""), a.get("id", "")))
@@ -115,7 +127,6 @@ for lang in LANGS:
             parsed[path] = Page(src[path])
 src["404.html"] = read("404.html")
 parsed["404.html"] = Page(src["404.html"])
-content = [p for p in src if p != "404.html"]
 llms = read("llms.txt")
 css = read(CSS)
 scripts_js = "\n".join(read(p) for p in glob.glob("assets/js/*.js"))
@@ -308,10 +319,7 @@ if any(a.get("property", "").startswith("og:") for a in p.find("meta")):
 if graph(src["404.html"]):
     fail("404.html", "no JSON-LD")
 for t, a in p.tags:
-    refs = [a[k] for k in ("href", "src") if k in a]
-    for k in ("srcset", "imagesrcset"):
-        refs += [c.split()[0] for c in a.get(k, "").split(",") if c.strip()]
-    for ref in refs:
+    for ref in refs(a):
         if not re.match(r"/|#|[a-z]+:", ref):
             fail("404.html", f"{ref} is relative; every URL here is root-absolute")
 
@@ -353,11 +361,10 @@ def resolve(base, href):
 referenced = set()
 for path in src:
     for t, a in parsed[path].tags:
-        refs = [a[k] for k in ("href", "src") if k in a]
-        refs += [a["content"] for k in ("og:image",) if a.get("property") == k]
-        for k in ("srcset", "imagesrcset"):
-            refs += [c.split()[0] for c in a.get(k, "").split(",") if c.strip()]
-        for ref in refs:
+        urls = refs(a)
+        if a.get("property") == "og:image":
+            urls.append(a["content"])
+        for ref in urls:
             link, _, frag = ref.partition("#")
             target = path if not link else resolve(path, link)
             if target is None:
