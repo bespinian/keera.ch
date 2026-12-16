@@ -159,8 +159,11 @@ What the markup does not already show.
   not repeat the gateway's picture. `#features` is where work comes from and
   the services it works in, `#security` why an agent is no loophole, its
   sandbox among the reasons, then `#workspaces` the engineers' machines with a
-  coding agent: the safety question comes right after what agents do. The sandbox fact says where: the customer's
-  existing Kubernetes cluster, one sandboxed container or micro VM per agent.
+  coding agent: the safety question comes right after what agents do. The sandbox fact says where: a Swiss cloud
+  provider, shared or on an instance of the customer's own, or the customer's
+  existing Kubernetes cluster - the three plans of `pricing.html`, each of
+  which includes Agents - with one sandboxed container or micro VM per agent.
+  `privacy.html#agents` names the same three places.
 - **`sovereignty.html`** - The argument is the gateway's; the engine is one
   backend behind it. The last column of `.layer-table` is in the accent because
   those cells are the argument. `#infrastructure` names no partner in its prose;
