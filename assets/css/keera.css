@@ -1350,9 +1350,7 @@ thead th,
     bottom: -1px;
     left: calc(-0.5 * var(--fleet-gap) - 1px);
     width: 2px;
-    height: auto;
     background: var(--accent);
-    opacity: 1;
   }
 }
 
@@ -1899,9 +1897,6 @@ textarea.input {
 .site-footer .wrap {
   display: grid;
   gap: 28px;
-}
-.site-footer p {
-  margin: 0;
 }
 /* The links in four labelled groups - products, about, resources, legal - so
    fifteen links read as four short lists. Four columns, two on a phone. */

@@ -96,9 +96,12 @@ class Page(HTMLParser):
                 and all(a.get(k.replace("_", "-")) == v for k, v in want.items())]
 
 
+def slug(name):
+    return "" if name == "index.html" else name[: -len(".html")]
+
+
 def page_url(lang, name):
-    slug = "" if name == "index.html" else name[: -len(".html")]
-    return SITE + LANGS[lang] + slug
+    return SITE + LANGS[lang] + slug(name)
 
 
 def graph(src):
@@ -168,10 +171,10 @@ for path in src:
 rules = set()
 for path, s in src.items():
     inline = re.findall(r"<script(?![^>]*\ssrc=)([^>]*)>(.*?)</script>", s, re.S)
-    for attrs, body in inline:
-        kind = re.search(r'type="([^"]+)"', attrs)
+    for opening, body in inline:
+        kind = re.search(r'type="([^"]+)"', opening)
         if not kind or kind.group(1) not in ("application/ld+json", "speculationrules"):
-            fail(path, f"inline <script{attrs}>; only JSON-LD and speculation rules")
+            fail(path, f"inline <script{opening}>; only JSON-LD and speculation rules")
     spec = [squash(b) for a, b in inline if 'type="speculationrules"' in a]
     if path == "404.html":
         if spec:
@@ -201,7 +204,7 @@ def lang_switcher(s):
 
 
 for lang in LANGS:
-    for tag, why in (("header", "header"), ("footer", "footer"), ("form", "form")):
+    for tag in ("header", "footer", "form"):
         seen = {}
         for name in names:
             path = LANGS[lang] + name
@@ -213,7 +216,7 @@ for lang in LANGS:
             seen.setdefault(squash(b), []).append(name)
         if len(seen) > 1:
             groups = sorted(seen.values(), key=len)
-            fail(LANGS[lang] or "de", f"{why} differs between pages: "
+            fail(LANGS[lang] or "de", f"{tag} differs between pages: "
                  + " | ".join(", ".join(g) for g in groups))
 
 for name in names:
@@ -244,11 +247,10 @@ for lang in LANGS:
         current = re.findall(r'<span aria-current="true">(DE|FR|EN)</span', sw)
         if labels != ["DE", "FR", "EN"] or current != [lang.upper()]:
             fail(path, f"switcher reads {labels}, current {current}")
-        slug = "" if name == "index.html" else name[:-5]
         up = "../" if LANGS[lang] else ""
         for other in LANGS:
             if other != lang:
-                href = up + LANGS[other] + slug
+                href = up + LANGS[other] + slug(name)
                 if f'href="{href or "./"}"' not in sw:
                     fail(path, f"switcher has no link {href!r} to {other}")
 
@@ -261,7 +263,6 @@ for lang in LANGS:
         if path not in src:
             continue
         s, p = src[path], parsed[path]
-        head = s.split("</head>")[0]
         title = text(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
         meta = lambda **k: (p.find("meta", **k) or [{}])[0].get("content")
         desc = meta(name="description")
