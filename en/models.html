@@ -6,7 +6,7 @@
     <title>Keera Gateway model catalogue - LLM prices in CHF</title>
     <meta
       name="description"
-      content="The models behind Keera Gateway, in CHF: Swiss open models, PeakPrivacy, Mistral from the EU, Claude, GPT and Gemini from the USA, DeepSeek from China."
+      content="The models behind Keera Gateway, in CHF: Swiss open models, PeakPrivacy, Mistral and Hetzner (EU), Claude, GPT and Gemini (USA), DeepSeek (China)."
     />
     <link rel="canonical" href="https://keera.ch/en/models" />
     <link rel="alternate" hreflang="de" href="https://keera.ch/models" />
@@ -51,7 +51,7 @@
     />
     <meta
       property="og:description"
-      content="The models behind Keera Gateway, in CHF: Swiss open models, PeakPrivacy, Mistral from the EU, Claude, GPT and Gemini from the USA, DeepSeek from China."
+      content="The models behind Keera Gateway, in CHF: Swiss open models, PeakPrivacy, Mistral and Hetzner (EU), Claude, GPT and Gemini (USA), DeepSeek (China)."
     />
     <meta
       property="og:image"
@@ -160,8 +160,8 @@
             <p class="eyebrow">Model catalogue · Keera Gateway</p>
             <h1>The models behind your endpoint</h1>
             <p class="lede">
-              Keera Gateway knows eight model providers: three in Switzerland,
-              one in the EU, three in the USA and one in China. PeakPrivacy
+              Keera Gateway knows nine model providers: three in Switzerland,
+              two in the EU, three in the USA and one in China. PeakPrivacy
               also runs models in the EU. Here is every model they serve, with
               context window and price in CHF. You decide which team uses which
               model and pay the provider's list price.
@@ -175,7 +175,8 @@
               href="#infomaniak">Infomaniak</a> · <a
               href="#peakprivacy">PeakPrivacy</a>. In the EU: <a
               href="#peakprivacy">PeakPrivacy</a> · <a
-              href="#mistral">Mistral</a>. In the USA: <a
+              href="#mistral">Mistral</a> · <a
+              href="#hetzner">Hetzner</a>. In the USA: <a
               href="#anthropic">Anthropic</a> · <a href="#openai">OpenAI</a> · <a
               href="#google">Google</a>. In China: <a
               href="#deepseek">DeepSeek</a>.
@@ -542,7 +543,58 @@
         </div>
       </section>
 
-      <section class="band" id="anthropic">
+      <section class="band" id="hetzner">
+        <div class="wrap">
+          <div class="prose">
+            <p class="eyebrow">EU · open models</p>
+            <h2 class="provider-head">
+              <svg class="provider-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 0v24h24V0H0zm4.602 4.025h2.244c.509 0 .716.215.716.717v5.64h8.883v-5.64c0-.509.215-.717.717-.717h2.229c.5 0 .71.23.724.717v14.516c0 .509-.215.717-.717.717h-2.23c-.51 0-.717-.215-.717-.717v-5.735H7.562v5.735c0 .516-.215.717-.716.717H4.602c-.51 0-.717-.208-.717-.717V4.742c0-.509.207-.717.717-.717z" /></svg>
+              <span>Models from Hetzner</span>
+            </h2>
+            <p>
+              Hetzner runs open models in its own data centres in the EU. The
+              prompts leave Switzerland but stay in Europe. Keera Gateway keeps
+              the models blocked until you open them per team and data class.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="model-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th scope="col" role="columnheader">Model</th><th scope="col" role="columnheader">Context</th><th scope="col" role="columnheader">Input<span class="unit">CHF/MTok</span></th><th scope="col" role="columnheader">Cached input<span class="unit">CHF/MTok</span></th><th scope="col" role="columnheader">Output<span class="unit">CHF/MTok</span></th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="row" role="rowheader">GLM-5.3</th>
+                  <td role="cell">1.05M</td><td role="cell">0.7104</td><td role="cell">0.17856</td><td role="cell">2.8512</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">GLM-5.3 Flash</th>
+                  <td role="cell">1.05M</td><td role="cell">0.1152</td><td role="cell">0.0288</td><td role="cell">0.4512</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Qwen4 35B</th>
+                  <td role="cell">1.05M</td><td role="cell">0.0624</td><td role="cell">0.01152</td><td role="cell">0.37344</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Bienenelfe 1</th>
+                  <td role="cell">256k</td><td role="cell">0.0768</td><td role="cell">0.02016</td><td role="cell">0.3168</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">BGE M3</th>
+                  <td role="cell">8k</td><td role="cell">0.01152</td><td role="cell">–</td><td role="cell">–</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            CHF per million tokens. Cached input is input the provider serves
+            from its prompt cache. An embedding model writes no text, so it has
+            no output price.
+          </p>
+        </div>
+      </section>
+
+      <section class="band band--alt" id="anthropic">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">USA · proprietary models</p>
@@ -618,7 +670,7 @@
         </div>
       </section>
 
-      <section class="band band--alt" id="openai">
+      <section class="band" id="openai">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">USA · proprietary models</p>
@@ -710,6 +762,10 @@
                   <th scope="row" role="rowheader">text-embedding-3-small</th>
                   <td role="cell">8k</td><td role="cell">0.0192</td><td role="cell">–</td><td role="cell">–</td>
                 </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">GPT-6 Luna † *</th>
+                  <td role="cell">1.05M</td><td role="cell">0.096</td><td role="cell">0.0096</td><td role="cell">–</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -719,12 +775,14 @@
             no output price. A transcription model is priced per minute of
             audio, not per token, and has no output price.<br />
             * Above 272,000 tokens in the prompt, input costs twice as much and
-            output one and a half times as much.
+            output one and a half times as much.<br />
+            † A decision model writes no text: it makes a decision, such as for
+            routing or a check, and costs only its input.
           </p>
         </div>
       </section>
 
-      <section class="band" id="google">
+      <section class="band band--alt" id="google">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">USA · proprietary models</p>
@@ -780,6 +838,14 @@
                   <th scope="row" role="rowheader">Gemini Embedding 2</th>
                   <td role="cell">8k</td><td role="cell">0.192</td><td role="cell">–</td><td role="cell">–</td>
                 </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Gemini Decision 2 †</th>
+                  <td role="cell">256k</td><td role="cell">0.096</td><td role="cell">–</td><td role="cell">–</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Gemini Decision 1 †</th>
+                  <td role="cell">256k</td><td role="cell">0.096</td><td role="cell">–</td><td role="cell">–</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -788,12 +854,14 @@
             from its prompt cache. An embedding or reranking model writes no
             text, so it has no output price.<br />
             * Above 200,000 tokens in the prompt, input costs twice as much and
-            output one and a half times as much.
+            output one and a half times as much.<br />
+            † A decision model writes no text: it makes a decision, such as for
+            routing or a check, and costs only its input.
           </p>
         </div>
       </section>
 
-      <section class="band band--alt" id="deepseek">
+      <section class="band" id="deepseek">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">China · open models</p>
@@ -833,7 +901,7 @@
         </div>
       </section>
 
-      <section class="band" id="other">
+      <section class="band band--alt" id="other">
         <div class="wrap">
           <div class="prose">
             <h2>Models that are not in the catalogue</h2>

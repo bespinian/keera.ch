@@ -6,7 +6,7 @@
     <title>Catalogue de modèles Keera Gateway - prix LLM en CHF</title>
     <meta
       name="description"
-      content="Les modèles derrière Keera Gateway, en CHF : poids ouverts en Suisse, PeakPrivacy, Mistral dans l'UE, Claude, GPT et Gemini aux États-Unis, DeepSeek en Chine."
+      content="Les modèles derrière Keera Gateway en CHF : poids ouverts en Suisse, PeakPrivacy, Mistral et Hetzner (UE), Claude, GPT et Gemini (États-Unis), DeepSeek (Chine)."
     />
     <link rel="canonical" href="https://keera.ch/fr/models" />
     <link rel="alternate" hreflang="de" href="https://keera.ch/models" />
@@ -51,7 +51,7 @@
     />
     <meta
       property="og:description"
-      content="Les modèles derrière Keera Gateway, en CHF : poids ouverts en Suisse, PeakPrivacy, Mistral dans l'UE, Claude, GPT et Gemini aux États-Unis, DeepSeek en Chine."
+      content="Les modèles derrière Keera Gateway en CHF : poids ouverts en Suisse, PeakPrivacy, Mistral et Hetzner (UE), Claude, GPT et Gemini (États-Unis), DeepSeek (Chine)."
     />
     <meta
       property="og:image"
@@ -160,8 +160,8 @@
             <p class="eyebrow">Catalogue de modèles · Keera Gateway</p>
             <h1>Les modèles derrière votre point d'accès</h1>
             <p class="lede">
-              Keera Gateway connaît huit fournisseurs de modèles&nbsp;: trois en
-              Suisse, un dans l'UE, trois aux États-Unis et un en Chine.
+              Keera Gateway connaît neuf fournisseurs de modèles&nbsp;: trois en
+              Suisse, deux dans l'UE, trois aux États-Unis et un en Chine.
               PeakPrivacy exploite aussi des modèles dans l'UE. Voici chacun de
               leurs modèles, avec fenêtre de contexte et prix en CHF. Vous
               décidez quelle équipe utilise quel modèle et payez le prix
@@ -176,7 +176,8 @@
               href="#infomaniak">Infomaniak</a> · <a
               href="#peakprivacy">PeakPrivacy</a>. Dans l'UE&nbsp;: <a
               href="#peakprivacy">PeakPrivacy</a> · <a
-              href="#mistral">Mistral</a>. Aux États-Unis&nbsp;: <a
+              href="#mistral">Mistral</a> · <a
+              href="#hetzner">Hetzner</a>. Aux États-Unis&nbsp;: <a
               href="#anthropic">Anthropic</a> · <a href="#openai">OpenAI</a> · <a
               href="#google">Google</a>. En Chine&nbsp;: <a
               href="#deepseek">DeepSeek</a>.
@@ -548,7 +549,59 @@
         </div>
       </section>
 
-      <section class="band" id="anthropic">
+      <section class="band" id="hetzner">
+        <div class="wrap">
+          <div class="prose">
+            <p class="eyebrow">UE · poids ouverts</p>
+            <h2 class="provider-head">
+              <svg class="provider-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 0v24h24V0H0zm4.602 4.025h2.244c.509 0 .716.215.716.717v5.64h8.883v-5.64c0-.509.215-.717.717-.717h2.229c.5 0 .71.23.724.717v14.516c0 .509-.215.717-.717.717h-2.23c-.51 0-.717-.215-.717-.717v-5.735H7.562v5.735c0 .516-.215.717-.716.717H4.602c-.51 0-.717-.208-.717-.717V4.742c0-.509.207-.717.717-.717z" /></svg>
+              <span>Modèles chez Hetzner</span>
+            </h2>
+            <p>
+              Hetzner exploite des modèles à poids ouverts dans ses propres
+              centres de données dans l'UE. Les prompts quittent la Suisse, mais
+              restent en Europe. Keera Gateway garde les modèles bloqués jusqu'à
+              ce que vous les ouvriez par équipe et par classe de données.
+            </p>
+          </div>
+          <div class="table-wrap">
+            <table class="model-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th scope="col" role="columnheader">Modèle</th><th scope="col" role="columnheader">Contexte</th><th scope="col" role="columnheader">Entrée<span class="unit">CHF/MTok</span></th><th scope="col" role="columnheader">Entrée en cache<span class="unit">CHF/MTok</span></th><th scope="col" role="columnheader">Sortie<span class="unit">CHF/MTok</span></th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="row" role="rowheader">GLM-5.3</th>
+                  <td role="cell">1,05M</td><td role="cell">0,7104</td><td role="cell">0,17856</td><td role="cell">2,8512</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">GLM-5.3 Flash</th>
+                  <td role="cell">1,05M</td><td role="cell">0,1152</td><td role="cell">0,0288</td><td role="cell">0,4512</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Qwen4 35B</th>
+                  <td role="cell">1,05M</td><td role="cell">0,0624</td><td role="cell">0,01152</td><td role="cell">0,37344</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Bienenelfe 1</th>
+                  <td role="cell">256k</td><td role="cell">0,0768</td><td role="cell">0,02016</td><td role="cell">0,3168</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">BGE M3</th>
+                  <td role="cell">8k</td><td role="cell">0,01152</td><td role="cell">–</td><td role="cell">–</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            CHF par million de tokens. L'entrée en cache est l'entrée que le
+            fournisseur sert depuis son cache de prompts. Un modèle d'embedding
+            ne génère pas de texte, il n'a donc pas de prix de sortie.
+          </p>
+        </div>
+      </section>
+
+      <section class="band band--alt" id="anthropic">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">États-Unis · modèles propriétaires</p>
@@ -625,7 +678,7 @@
         </div>
       </section>
 
-      <section class="band band--alt" id="openai">
+      <section class="band" id="openai">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">États-Unis · modèles propriétaires</p>
@@ -717,6 +770,10 @@
                   <th scope="row" role="rowheader">text-embedding-3-small</th>
                   <td role="cell">8k</td><td role="cell">0,0192</td><td role="cell">–</td><td role="cell">–</td>
                 </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">GPT-6 Luna † *</th>
+                  <td role="cell">1,05M</td><td role="cell">0,096</td><td role="cell">0,0096</td><td role="cell">–</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -727,12 +784,15 @@
             de transcription est facturé à la minute d'audio plutôt qu'au token,
             et n'a pas de prix de sortie.<br />
             * Au-delà de 272&#x202F;000 tokens dans le prompt, l'entrée coûte
-            deux fois plus cher et la sortie une fois et demie plus cher.
+            deux fois plus cher et la sortie une fois et demie plus cher.<br />
+            † Un modèle de décision ne génère pas de texte&nbsp;: il prend une
+            décision, par exemple pour un routage ou une vérification, et ne
+            coûte que son entrée.
           </p>
         </div>
       </section>
 
-      <section class="band" id="google">
+      <section class="band band--alt" id="google">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">États-Unis · modèles propriétaires</p>
@@ -789,6 +849,14 @@
                   <th scope="row" role="rowheader">Gemini Embedding 2</th>
                   <td role="cell">8k</td><td role="cell">0,192</td><td role="cell">–</td><td role="cell">–</td>
                 </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Gemini Decision 2 †</th>
+                  <td role="cell">256k</td><td role="cell">0,096</td><td role="cell">–</td><td role="cell">–</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Gemini Decision 1 †</th>
+                  <td role="cell">256k</td><td role="cell">0,096</td><td role="cell">–</td><td role="cell">–</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -798,12 +866,15 @@
             ou de reranking ne génère pas de texte, il n'a donc pas de prix de
             sortie.<br />
             * Au-delà de 200&#x202F;000 tokens dans le prompt, l'entrée coûte
-            deux fois plus cher et la sortie une fois et demie plus cher.
+            deux fois plus cher et la sortie une fois et demie plus cher.<br />
+            † Un modèle de décision ne génère pas de texte&nbsp;: il prend une
+            décision, par exemple pour un routage ou une vérification, et ne
+            coûte que son entrée.
           </p>
         </div>
       </section>
 
-      <section class="band band--alt" id="deepseek">
+      <section class="band" id="deepseek">
         <div class="wrap">
           <div class="prose">
             <p class="eyebrow">Chine · poids ouverts</p>
@@ -844,7 +915,7 @@
         </div>
       </section>
 
-      <section class="band" id="other">
+      <section class="band band--alt" id="other">
         <div class="wrap">
           <div class="prose">
             <h2>Les modèles hors catalogue</h2>
